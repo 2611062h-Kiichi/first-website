@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanakotoba — 自分を表現する花束を</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #c9637a;
+      --blush:   #f5dde3;
+      --sage:    #7a9e7e;
+      --cream:   #fdf8f2;
+      --charcoal:#2e2e2e;
+      --muted:   #8a7f7a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.8;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(253,248,242,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e8ddd6;
+    }
+    .logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem; letter-spacing: .12em;
+      color: var(--rose);
+    }
+    nav ul { list-style: none; display: flex; gap: 2.4rem; }
+    nav a {
+      text-decoration: none; font-size: .85rem; letter-spacing: .08em;
+      color: var(--muted); transition: color .2s;
+    }
+    nav a:hover { color: var(--rose); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 80%, #f5dde388 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, #d4e8d488 0%, transparent 55%),
+        var(--cream);
+      position: relative; overflow: hidden;
+    }
+
+    /* floating petals */
+    .petal {
+      position: absolute; opacity: .18;
+      animation: drift linear infinite;
+      pointer-events: none;
+    }
+    .petal:nth-child(1)  { width:60px;  left:8%;   animation-duration:18s; animation-delay:0s;    color:var(--rose); }
+    .petal:nth-child(2)  { width:40px;  left:25%;  animation-duration:22s; animation-delay:-5s;   color:var(--sage); }
+    .petal:nth-child(3)  { width:50px;  left:55%;  animation-duration:16s; animation-delay:-10s;  color:var(--rose); }
+    .petal:nth-child(4)  { width:35px;  left:75%;  animation-duration:20s; animation-delay:-3s;   color:var(--sage); }
+    .petal:nth-child(5)  { width:55px;  left:90%;  animation-duration:25s; animation-delay:-8s;   color:var(--rose); }
+
+    @keyframes drift {
+      0%   { transform: translateY(-80px) rotate(0deg);   opacity: .18; }
+      100% { transform: translateY(110vh)  rotate(360deg); opacity: 0;   }
+    }
+
+    .hero-eyebrow {
+      font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 1.6rem;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      font-weight: 300; line-height: 1.35;
+      color: var(--charcoal); margin-bottom: 1.8rem;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--rose);
+      border-bottom: 2px solid var(--rose);
+      padding-bottom: 2px;
+    }
+    .hero p {
+      max-width: 520px; margin: 0 auto 3rem;
+      color: var(--muted); font-size: 1rem; font-weight: 300;
+    }
+    .btn-primary {
+      display: inline-block; padding: .9rem 2.6rem;
+      background: var(--rose); color: #fff;
+      border-radius: 50px; text-decoration: none;
+      font-size: .88rem; letter-spacing: .1em;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 18px #c9637a44;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px #c9637a55; }
+    .btn-ghost {
+      display: inline-block; padding: .9rem 2.6rem;
+      border: 1.5px solid var(--sage); color: var(--sage);
+      border-radius: 50px; text-decoration: none;
+      font-size: .88rem; letter-spacing: .1em; margin-left: 1rem;
+      transition: background .2s, color .2s;
+    }
+    .btn-ghost:hover { background: var(--sage); color: #fff; }
+
+    /* hero scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 2.4rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: var(--muted); font-size: .72rem; letter-spacing: .14em;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint::after {
+      content: ''; display: block; width: 1px; height: 36px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 300; margin-bottom: 1.2rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: .95rem; font-weight: 300;
+      max-width: 560px; margin-bottom: 3.6rem;
+    }
+
+    /* ── PROBLEM ── */
+    #problem { background: #fff; }
+    .problem-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .problem-cards { display: flex; flex-direction: column; gap: 1.4rem; }
+    .problem-card {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.4rem 1.6rem;
+      border: 1px solid #ece5de; border-radius: 12px;
+      background: var(--cream);
+    }
+    .problem-icon {
+      font-size: 1.6rem; flex-shrink: 0; line-height: 1;
+    }
+    .problem-card h3 {
+      font-size: .92rem; font-weight: 400; margin-bottom: .3rem;
+    }
+    .problem-card p { font-size: .82rem; color: var(--muted); line-height: 1.7; }
+
+    .problem-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .gap-diagram {
+      width: 300px; display: flex; flex-direction: column;
+      align-items: center; gap: 0;
+      position: relative;
+    }
+    .gap-bubble {
+      padding: 1rem 1.6rem; border-radius: 12px;
+      font-size: .85rem; font-weight: 400;
+      text-align: center; width: 180px;
+    }
+    .bubble-florist { background: var(--blush); color: var(--rose); }
+    .bubble-gap {
+      width: 2px; height: 50px;
+      background: repeating-linear-gradient(to bottom, #ccc 0 6px, transparent 6px 12px);
+      position: relative;
+    }
+    .bubble-gap-label {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      font-size: .72rem; color: var(--muted); white-space: nowrap;
+      background: #fff; padding: 2px 8px; border-radius: 8px;
+      border: 1px solid #e0d8d0;
+    }
+    .bubble-customer { background: #d4e8d4; color: var(--sage); }
+
+    /* ── HOW IT WORKS ── */
+    #how {
+      background: linear-gradient(160deg, var(--cream) 0%, #f0ebe5 100%);
+    }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+      counter-reset: step;
+    }
+    .step {
+      padding: 2.2rem 1.8rem;
+      background: #fff; border-radius: 16px;
+      border: 1px solid #ece5de;
+      position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .step:hover { transform: translateY(-4px); box-shadow: 0 12px 36px #00000010; }
+    .step-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 4rem; font-weight: 300;
+      color: var(--blush); position: absolute;
+      top: -.4rem; right: 1rem; line-height: 1;
+      counter-increment: step;
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .step h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem; font-weight: 400; margin-bottom: .6rem;
+    }
+    .step p { font-size: .84rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── FEATURES ── */
+    #features { background: #fff; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem;
+    }
+    .feature {
+      padding: 2rem;
+      border-radius: 14px; border: 1px solid #ece5de;
+      display: flex; gap: 1.2rem;
+      transition: border-color .2s;
+    }
+    .feature:hover { border-color: var(--rose); }
+    .feature-icon {
+      font-size: 1.8rem; flex-shrink: 0; align-self: flex-start;
+    }
+    .feature h3 { font-size: .95rem; margin-bottom: .4rem; }
+    .feature p  { font-size: .82rem; color: var(--muted); line-height: 1.72; }
+
+    /* ── FLOWER LANGUAGE ── */
+    #flowers { background: var(--blush); }
+    .flowers-intro { max-width: 600px; margin-bottom: 3.2rem; }
+    .flower-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+    }
+    .flower-card {
+      background: #fff; border-radius: 14px;
+      padding: 1.6rem 1.2rem; text-align: center;
+      border: 1px solid #e8d0d8;
+      transition: transform .2s;
+    }
+    .flower-card:hover { transform: scale(1.03); }
+    .flower-emoji { font-size: 2.4rem; margin-bottom: .8rem; }
+    .flower-name { font-family: 'Noto Serif JP', serif; font-size: .95rem; margin-bottom: .3rem; }
+    .flower-meaning { font-size: .76rem; color: var(--rose); letter-spacing: .06em; }
+
+    /* ── CTA ── */
+    #cta {
+      text-align: center;
+      background: linear-gradient(135deg, var(--rose), #b0445e);
+      color: #fff; padding: 8rem 2rem;
+    }
+    #cta .section-label { color: #ffb8c8; }
+    #cta .section-title { color: #fff; margin: 0 auto 1rem; }
+    #cta p { color: #fde0e8; font-size: .95rem; font-weight: 300; margin-bottom: 2.8rem; }
+    .btn-white {
+      display: inline-block; padding: .95rem 2.8rem;
+      background: #fff; color: var(--rose);
+      border-radius: 50px; text-decoration: none;
+      font-size: .9rem; letter-spacing: .1em;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,.2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal); color: #888;
+      padding: 3rem 4rem; display: flex;
+      justify-content: space-between; align-items: center;
+      font-size: .78rem;
+    }
+    footer .logo { color: var(--blush); font-size: 1.1rem; }
+    footer p { margin-top: .3rem; font-size: .72rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.4rem; }
+      nav ul { gap: 1.4rem; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .problem-visual { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .flower-cards { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Hanakotoba</div>
+  <ul>
+    <li><a href="#how">使い方</a></li>
+    <li><a href="#features">機能</a></li>
+    <li><a href="#flowers">花言葉</a></li>
+    <li><a href="#cta" class="btn-primary" style="padding:.5rem 1.4rem">はじめる</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- floating petals -->
+  <svg class="petal" viewBox="0 0 50 50" fill="currentColor" style="top:-60px"><path d="M25 5 C25 5 10 15 10 25 C10 35 17 45 25 45 C33 45 40 35 40 25 C40 15 25 5 25 5Z"/></svg>
+  <svg class="petal" viewBox="0 0 50 50" fill="currentColor" style="top:-60px"><path d="M25 5 C25 5 10 15 10 25 C10 35 17 45 25 45 C33 45 40 35 40 25 C40 15 25 5 25 5Z"/></svg>
+  <svg class="petal" viewBox="0 0 50 50" fill="currentColor" style="top:-60px"><path d="M25 5 C25 5 10 15 10 25 C10 35 17 45 25 45 C33 45 40 35 40 25 C40 15 25 5 25 5Z"/></svg>
+  <svg class="petal" viewBox="0 0 50 50" fill="currentColor" style="top:-60px"><path d="M25 5 C25 5 10 15 10 25 C10 35 17 45 25 45 C33 45 40 35 40 25 C40 15 25 5 25 5Z"/></svg>
+  <svg class="petal" viewBox="0 0 50 50" fill="currentColor" style="top:-60px"><path d="M25 5 C25 5 10 15 10 25 C10 35 17 45 25 45 C33 45 40 35 40 25 C40 15 25 5 25 5Z"/></svg>
+
+  <div>
+    <p class="hero-eyebrow">花と想いをつなぐプラットフォーム</p>
+    <h1>
+      あなたらしさを<br />
+      <em>花束</em>で届ける
+    </h1>
+    <p>花屋の職人技と、あなたの感情をつなぐ。<br />言葉にできない想いを、花が語ってくれる。</p>
+    <a href="#cta" class="btn-primary">無料で相談する</a>
+    <a href="#how"  class="btn-ghost">使い方を見る</a>
+  </div>
+
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <p class="section-label">The Challenge</p>
+        <h2 class="section-title">花屋と顧客の間にある<br />見えない距離</h2>
+        <p class="section-sub">
+          伝えたい想いはあるのに、どう頼めばいいかわからない。<br />
+          花屋は技術があるのに、顧客の気持ちを引き出せない。<br />
+          そのギャップが、最高の花束の誕生を妨げていました。
+        </p>
+        <div class="problem-cards">
+          <div class="problem-card">
+            <div class="problem-icon">🌸</div>
+            <div>
+              <h3>顧客側の悩み</h3>
+              <p>「こういう雰囲気で」「記念日らしく」——言葉にできないイメージを、花屋にうまく伝えられない。</p>
+            </div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">🌿</div>
+            <div>
+              <h3>花屋側の悩み</h3>
+              <p>センスと技術はあっても、ヒアリングが短時間。相手の個性や想いを深く知る機会がない。</p>
+            </div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">✨</div>
+            <div>
+              <h3>Hanakotobaの解決</h3>
+              <p>テキストと写真で「想い」を事前に共有。花屋がオーダーメイドプランを提案し、双方が合意してから制作開始。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="problem-visual">
+        <div class="gap-diagram">
+          <div class="gap-bubble bubble-florist">🌷 花屋<br /><small style="font-size:.72rem;opacity:.8">技術・センス・想い</small></div>
+          <div class="bubble-gap"><span class="bubble-gap-label">ギャップ</span></div>
+          <div class="bubble-gap"><span></span></div>
+          <div class="gap-bubble bubble-customer">👤 顧客<br /><small style="font-size:.72rem;opacity:.8">想い・イメージ・感情</small></div>
+          <div style="margin-top:1.8rem;background:linear-gradient(135deg,var(--rose),var(--sage));color:#fff;border-radius:12px;padding:1rem 1.4rem;text-align:center;font-size:.82rem;line-height:1.6;">
+            <strong>Hanakotoba</strong><br />が橋渡し
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">3ステップで理想の花束へ</h2>
+    <p class="section-sub">注文から受け取りまで、すべてがシームレス。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">💬</div>
+        <h3>想いを入力する</h3>
+        <p>「誕生日」「感謝」「失恋を乗り越えた自分へ」——どんな気持ちも言葉や写真で共有してください。AIが花言葉をサジェストします。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🌺</div>
+        <h3>花屋がプランを提案</h3>
+        <p>近くの登録花屋があなたのイメージをもとにオリジナル花束プランを提案。チャットで細部を相談できます。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🎁</div>
+        <h3>受け取る・届ける</h3>
+        <p>店頭受取または配達で、世界にひとつだけの花束があなたの手元へ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">Hanakotobaが選ばれる理由</h2>
+    <p class="section-sub">顧客と花屋、両方にとって使いやすいプラットフォーム。</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <div>
+          <h3>AI花言葉サジェスト</h3>
+          <p>気持ちやシーンを入力すると、最適な花の組み合わせと花言葉を提案。言葉にできない想いを花が翻訳します。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🗺️</div>
+        <div>
+          <h3>地域の花屋と直接つながる</h3>
+          <p>大手ECではなく、地元の職人花屋と直接やりとり。地域の花文化を守りながら、あなたの個性に寄り添います。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📸</div>
+        <div>
+          <h3>ビジュアルヒアリング</h3>
+          <p>好きな色・写真・雰囲気のスクリーンショットを共有するだけでOK。花屋がイメージを正確につかみます。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📅</div>
+        <div>
+          <h3>定期便・記念日リマインド</h3>
+          <p>毎月の定期花束や、誕生日・記念日を登録すると自動でリマインド。大切な日を絶対に忘れません。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌱</div>
+        <div>
+          <h3>サステナブルな仕入れ</h3>
+          <p>地産地消の花を優先。廃棄ロスを減らし、環境に配慮した花束制作をサポートします。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⭐</div>
+        <div>
+          <h3>レビュー＆ポートフォリオ</h3>
+          <p>花屋は作品をギャラリーとして公開。顧客はリアルなレビューを参考にして、信頼できる花屋を選べます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOWER LANGUAGE -->
+<section id="flowers">
+  <div class="container">
+    <div class="flowers-intro">
+      <p class="section-label">Flower Language</p>
+      <h2 class="section-title">花言葉で自分を表現する</h2>
+      <p class="section-sub">選ぶ花が、あなたの個性を語ります。</p>
+    </div>
+    <div class="flower-cards">
+      <div class="flower-card">
+        <div class="flower-emoji">🌹</div>
+        <div class="flower-name">バラ</div>
+        <div class="flower-meaning">愛・情熱・美</div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-emoji">🌻</div>
+        <div class="flower-name">ひまわり</div>
+        <div class="flower-meaning">憧れ・あなたを見つめている</div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-emoji">🌸</div>
+        <div class="flower-name">桜</div>
+        <div class="flower-meaning">優美・精神の美しさ</div>
+      </div>
+      <div class="flower-card">
+        <div class="flower-emoji">🌷</div>
+        <div class="flower-name">チューリップ</div>
+        <div class="flower-meaning">思いやり・博愛</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <p class="section-label">Get Started</p>
+    <h2 class="section-title">あなたらしい花束を、今すぐ</h2>
+    <p>想いを入力するだけ。近くの花屋がプランを提案します。<br />登録・相談は完全無料です。</p>
+    <a href="#" class="btn-white">無料ではじめる →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">Hanakotoba</div>
+    <p>© 2026 Hanakotoba Inc. All rights reserved.</p>
+  </div>
+  <div style="display:flex;gap:2rem;">
+    <a href="#" style="color:#888;text-decoration:none;">利用規約</a>
+    <a href="#" style="color:#888;text-decoration:none;">プライバシー</a>
+    <a href="#" style="color:#888;text-decoration:none;">お問い合わせ</a>
+  </div>
+</footer>
+
+</body>
+</html>
